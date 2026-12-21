@@ -1,0 +1,43 @@
+# Hand-managed (survives generation): files the generator would emit that this
+# repository does not want.
+git_push.sh
+.travis.yml
+src/test/*
+src/test/**
+
+# Hand-managed (survives generation): files the generator would emit that this
+# repository does not want.
+#
+# The gradle wrapper, including a 44 KB gradle-wrapper.jar. clients/java ships no
+# wrapper at all, so this picks java's convention rather than leaving the estate split -
+# and a committed binary jar is a supply-chain artifact a reviewer cannot diff. A
+# consumer builds with their own gradle, the way they already do for java.
+gradle/*
+gradle/**
+gradlew
+gradlew.bat
+
+# Hand-managed (survives generation): plumbing the stock generator writes as public files of
+# their own. ApiClient.kt holds what of it the client uses (the request, its configuration,
+# the query helpers), and Serializer.kt the json adapters, all of it internal; the
+# exceptions are Exceptions.kt, in the client's own package.
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/ApiAbstractions.kt
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/RequestConfig.kt
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/RequestMethod.kt
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/PartConfig.kt
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/ResponseExtensions.kt
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/Errors.kt
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/SerializerHelper.kt
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/BigDecimalAdapter.kt
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/BigIntegerAdapter.kt
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/ByteArrayAdapter.kt
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/LocalDateAdapter.kt
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/LocalDateTimeAdapter.kt
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/OffsetDateTimeAdapter.kt
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/URIAdapter.kt
+src/main/kotlin/com/realtimeregister/kotlin/infrastructure/UUIDAdapter.kt
+# Hand-written, for the public repository this client is mirrored to: its release workflow
+# and its contributing note. No generator may write there, nor add a workflow of its own.
+.github/*
+.github/**
+CONTRIBUTING.md

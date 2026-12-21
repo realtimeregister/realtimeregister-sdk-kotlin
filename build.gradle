@@ -1,0 +1,98 @@
+group 'com.realtimeregister'
+version '0.1.0'
+
+buildscript {
+    ext.kotlin_version = '2.4.0'
+
+    repositories {
+        maven { url "https://repo1.maven.org/maven2" }
+    }
+    dependencies {
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+apply plugin: 'java-library'
+apply plugin: 'kotlin'
+apply plugin: 'maven-publish'
+
+repositories {
+    maven { url "https://repo1.maven.org/maven2" }
+}
+
+dependencies {
+    // What a consumer's build receives: the standard library of the oldest kotlin this client
+    // supports, not the compiler's. A 2.2 compiler cannot read a 2.4 stdlib.
+    api "org.jetbrains.kotlin:kotlin-stdlib:2.2.21"
+    api "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2"
+    api "com.squareup.okhttp3:okhttp:5.4.0"
+    // moshi reads the models by reflection
+    implementation "org.jetbrains.kotlin:kotlin-reflect:2.2.21"
+    implementation "com.squareup.moshi:moshi-kotlin:1.15.2"
+    implementation "com.squareup.moshi:moshi-adapters:1.15.2"
+}
+
+kotlin {
+    explicitApi()
+    coreLibrariesVersion = '2.2.21'
+}
+
+// The oldest Java this client runs on, whichever JDK builds it.
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+    withSourcesJar()
+}
+
+// The module name a modular consumer requires; clients/java's jar is com.realtimeregister.
+jar {
+    manifest {
+        attributes('Automatic-Module-Name': 'com.realtimeregister.kotlin')
+    }
+}
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8)
+        // the oldest kotlin whose compiler reads this jar
+        apiVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_2)
+        languageVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_2)
+        // compile against Java 8's class library, not the building JDK's
+        freeCompilerArgs.add('-Xjdk-release=1.8')
+    }
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            groupId = 'com.realtimeregister'
+            artifactId = 'realtimeregister-kotlin'
+            version = '0.1.0'
+            from components.java
+            pom {
+                name = 'com.realtimeregister:realtimeregister-kotlin'
+                description = 'Realtime Register API client generated from the Realtime Register OpenAPI document'
+                url = 'https://github.com/realtimeregister/realtimeregister-sdk-kotlin'
+                licenses {
+                    license {
+                        name = 'MIT'
+                        url = 'https://opensource.org/license/mit'
+                    }
+                }
+                developers {
+                    developer {
+                        name = 'Realtime Register BV'
+                        email = 'support@realtimeregister.com'
+                        organization = 'Realtime Register BV'
+                        organizationUrl = 'https://realtimeregister.com'
+                    }
+                }
+                scm {
+                    connection = 'scm:git:https://github.com/realtimeregister/realtimeregister-sdk-kotlin.git'
+                    developerConnection = 'scm:git:git@github.com:realtimeregister/realtimeregister-sdk-kotlin.git'
+                    url = 'https://github.com/realtimeregister/realtimeregister-sdk-kotlin'
+                }
+            }
+        }
+    }
+}
