@@ -49,6 +49,10 @@ public object RegistryAccountFilter {
     @JvmField
     public val sendErrpNotifications: com.realtimeregister.kotlin.BooleanField<RegistryAccountFilter> = com.realtimeregister.kotlin.BooleanField("sendErrpNotifications")
 
+    /** `showRdapReseller`, a boolean. The listing can also order by it. */
+    @JvmField
+    public val showRdapReseller: com.realtimeregister.kotlin.BooleanField<RegistryAccountFilter> = com.realtimeregister.kotlin.BooleanField("showRdapReseller")
+
     /** `ianaId`, an integer. The listing can also order by it. */
     @JvmField
     public val ianaId: com.realtimeregister.kotlin.NumberField<kotlin.Int, RegistryAccountFilter> = com.realtimeregister.kotlin.NumberField("ianaId")

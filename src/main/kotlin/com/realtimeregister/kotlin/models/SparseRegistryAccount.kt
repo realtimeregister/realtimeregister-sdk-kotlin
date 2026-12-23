@@ -30,6 +30,7 @@ import com.squareup.moshi.JsonClass
  * @param loginName The login name to the registry
  * @param sendWdrpNotifications Whether or not WDRP or equivalent notifications are enabled
  * @param sendErrpNotifications Whether or not ERRP or equivalent notifications are enabled
+ * @param showRdapReseller Whether or not the reseller is shown in RDAP responses
  * @param tlds The TLDs activated on this account
  * @param ianaId IANA ID of the registrar, only for gTLD registries
  * @param registrarIdentifier Identifier of the registrar at the registry, when different from the loginName
@@ -56,6 +57,9 @@ public data class SparseRegistryAccount (
 
     @Json(name = "sendErrpNotifications")
     public val sendErrpNotifications: kotlin.Boolean? = null,
+
+    @Json(name = "showRdapReseller")
+    public val showRdapReseller: kotlin.Boolean? = null,
 
     @Json(name = "tlds")
     public val tlds: kotlin.collections.List<kotlin.String>? = null,

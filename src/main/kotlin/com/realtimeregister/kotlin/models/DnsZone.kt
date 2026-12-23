@@ -33,18 +33,18 @@ import com.squareup.moshi.JsonClass
  * @param service The DNS service of the zone
  * @param dnssec Whether or not the zone is signed with DNSSEC
  * @param managed Whether or not the zone is managed through the domain
- * @param hostMaster The email address of the hostmaster
- * @param refresh The time when the slave will try to refresh the zone from the master, in seconds
- * @param retry The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
- * @param expire Indicates when the zone data is no longer authoritative, in seconds
- * @param ttl The duration that the record may be cached, in seconds
- * @param defaultRecords The default DNS records of the zone
  * @param updatedDate The date the zone was last updated
  * @param deletionDate The date the (previously managed) zone will be removed
  * @param template Name of the template the zone is linked to
  * @param master IP address of the (hidden) master
  * @param ns List of name servers for the DNS zone
  * @param keyData DNSSEC key data for the zone
+ * @param hostMaster The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
+ * @param refresh The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
+ * @param retry The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
+ * @param expire Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
+ * @param ttl The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
+ * @param defaultRecords The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
  * @param records The DNS records of the zone
  */
 
@@ -78,30 +78,6 @@ public data class DnsZone (
     public val managed: kotlin.Boolean
 ,
 
-    @Json(name = "hostMaster")
-    public val hostMaster: kotlin.String
-,
-
-    @Json(name = "refresh")
-    public val refresh: kotlin.Int
-,
-
-    @Json(name = "retry")
-    public val retry: kotlin.Int
-,
-
-    @Json(name = "expire")
-    public val expire: kotlin.Int
-,
-
-    @Json(name = "ttl")
-    public val ttl: kotlin.Int
-,
-
-    @Json(name = "defaultRecords")
-    public val defaultRecords: kotlin.collections.List<DnsRecord>
-,
-
     @Json(name = "updatedDate")
     public val updatedDate: java.time.OffsetDateTime? = null,
 
@@ -119,6 +95,24 @@ public data class DnsZone (
 
     @Json(name = "keyData")
     public val keyData: kotlin.collections.Set<KeyData>? = null,
+
+    @Json(name = "hostMaster")
+    public val hostMaster: kotlin.String? = null,
+
+    @Json(name = "refresh")
+    public val refresh: kotlin.Int? = null,
+
+    @Json(name = "retry")
+    public val retry: kotlin.Int? = null,
+
+    @Json(name = "expire")
+    public val expire: kotlin.Int? = null,
+
+    @Json(name = "ttl")
+    public val ttl: kotlin.Int? = null,
+
+    @Json(name = "defaultRecords")
+    public val defaultRecords: kotlin.collections.List<DnsRecord>? = null,
 
     @Json(name = "records")
     public val records: kotlin.collections.List<DnsRecord>? = null

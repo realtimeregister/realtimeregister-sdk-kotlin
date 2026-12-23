@@ -4,7 +4,7 @@ The Kotlin client for the [Realtime Register API](https://realtimeregister.com/d
 domains, contacts, DNS, SSL certificates and everything else the api offers, as typed calls
 that suspend.
 
-- API version: 2.18.0
+- API version: 2.18.1
 
 ## Installation
 
@@ -25,7 +25,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.realtimeregister:realtimeregister-kotlin:0.1.0")
+    implementation("com.realtimeregister:realtimeregister-kotlin:0.1.1")
 }
 ```
 

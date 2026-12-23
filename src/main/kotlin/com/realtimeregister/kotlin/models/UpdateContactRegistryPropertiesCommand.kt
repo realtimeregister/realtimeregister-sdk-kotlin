@@ -23,14 +23,13 @@ import com.squareup.moshi.JsonClass
 /**
  * Command to update registry-specific properties of a contact.
  *
- * @param properties Contact registry properties, map of property name and property value
+ * @param properties Contact registry properties, map of property name and property value. Existing properties that are not in the map are removed, all of them when it is empty or omitted
  */
 
 public data class UpdateContactRegistryPropertiesCommand (
 
     @Json(name = "properties")
-    public val properties: kotlin.collections.Map<kotlin.String, kotlin.String>
-
+    public val properties: kotlin.collections.Map<kotlin.String, kotlin.String>? = null
 
 ) {
 

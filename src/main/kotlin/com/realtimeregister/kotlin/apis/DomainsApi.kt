@@ -104,7 +104,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Accept"] = "application/json"
 
@@ -158,7 +158,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
                 renewPrice?.let { put("renewPrice", listOf(it.toString())) }
             }
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Accept"] = "application/json"
 
@@ -219,7 +219,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
         val localVariableBody = command.let { if (it.customer == null) it.copy(customer = http.requireCustomer()) else it }
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
@@ -287,7 +287,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Accept"] = "application/json"
 
@@ -335,7 +335,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Accept"] = "application/json"
 
@@ -398,7 +398,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Accept"] = "application/json"
 
@@ -446,7 +446,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Accept"] = "application/json"
 
@@ -494,7 +494,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
         val localVariableBody = null
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Accept"] = "application/json"
 
@@ -548,7 +548,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
                 type?.let { put("type", listOf(it.toString())) }
             }
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Accept"] = "application/json"
 
@@ -656,7 +656,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
                 total?.let { put("total", listOf(it.toString())) }
             }
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Accept"] = "application/json"
 
@@ -773,7 +773,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
         return okhttp3.Request.Builder().url(urlBuilder.build()).get()
             .tag(com.realtimeregister.kotlin.Export::class.java, com.realtimeregister.kotlin.Export)
             .header("Accept", "application/json")
-            .header("User-Agent", "rtr-kotlin/0.1.0")
+            .header("User-Agent", "rtr-kotlin/0.1.1")
             .header("Authorization", http.authorization)
             .build()
     }
@@ -823,7 +823,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
         val localVariableBody = command
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
@@ -882,7 +882,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
         val localVariableBody = command
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
@@ -951,7 +951,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
         val localVariableBody = command
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
@@ -1020,7 +1020,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
         val localVariableBody = command.let { if (it.customer == null) it.copy(customer = http.requireCustomer()) else it }
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
@@ -1089,7 +1089,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
         val localVariableBody = command
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
@@ -1158,7 +1158,7 @@ public class DomainsApi internal constructor(private val http: ApiClient) {
         val localVariableBody = command
         val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
         // "User-Agent" first so an explicit header parameter below still wins
-        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.0")
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf("User-Agent" to "rtr-kotlin/0.1.1")
         localVariableHeaders["Authorization"] = http.authorization
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"

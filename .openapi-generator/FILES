@@ -531,6 +531,7 @@ src/main/kotlin/com/realtimeregister/kotlin/models/ValidateContactCommand.kt
 src/main/kotlin/com/realtimeregister/kotlin/models/ValidateContactNotification.kt
 src/main/kotlin/com/realtimeregister/kotlin/models/ValidateContactNotificationPayload.kt
 src/main/kotlin/com/realtimeregister/kotlin/models/ValidateContactProcess.kt
+src/main/kotlin/com/realtimeregister/kotlin/models/ValidateContactVerificationCommand.kt
 src/main/kotlin/com/realtimeregister/kotlin/models/ValidationCategoriesList.kt
 src/main/kotlin/com/realtimeregister/kotlin/models/ValidationCategory.kt
 src/main/kotlin/com/realtimeregister/kotlin/models/ValidationCategoryFields.kt

@@ -38,6 +38,9 @@ public object RegistryAccountFields {
     public val sendErrpNotifications: RegistryAccountFieldValue = com.realtimeregister.kotlin.Field("sendErrpNotifications")
 
     @JvmField
+    public val showRdapReseller: RegistryAccountFieldValue = com.realtimeregister.kotlin.Field("showRdapReseller")
+
+    @JvmField
     public val tlds: RegistryAccountFieldValue = com.realtimeregister.kotlin.Field("tlds")
 
     @JvmField

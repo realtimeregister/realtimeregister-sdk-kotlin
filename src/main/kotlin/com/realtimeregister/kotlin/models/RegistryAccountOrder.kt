@@ -65,6 +65,14 @@ public object RegistryAccountOrder {
     @JvmField
     public val sendErrpNotificationsDesc: RegistryAccountOrderValue = com.realtimeregister.kotlin.Order("-sendErrpNotifications")
 
+    /** By showRdapReseller, ascending. */
+    @JvmField
+    public val showRdapReseller: RegistryAccountOrderValue = com.realtimeregister.kotlin.Order("showRdapReseller")
+
+    /** By showRdapReseller, descending. */
+    @JvmField
+    public val showRdapResellerDesc: RegistryAccountOrderValue = com.realtimeregister.kotlin.Order("-showRdapReseller")
+
     /** By ianaId, ascending. */
     @JvmField
     public val ianaId: RegistryAccountOrderValue = com.realtimeregister.kotlin.Order("ianaId")

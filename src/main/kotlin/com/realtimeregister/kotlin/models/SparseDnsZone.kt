@@ -41,12 +41,12 @@ import com.squareup.moshi.JsonClass
  * @param keyData DNSSEC key data for the zone
  * @param dnssec Whether or not the zone is signed with DNSSEC
  * @param managed Whether or not the zone is managed through the domain
- * @param hostMaster The email address of the hostmaster
- * @param refresh The time when the slave will try to refresh the zone from the master, in seconds
- * @param retry The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds
- * @param expire Indicates when the zone data is no longer authoritative, in seconds
- * @param ttl The duration that the record may be cached, in seconds
- * @param defaultRecords The default DNS records of the zone
+ * @param hostMaster The email address of the hostmaster, absent on a zone with a master when records have not yet been synced
+ * @param refresh The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced
+ * @param retry The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced
+ * @param expire Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced
+ * @param ttl The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced
+ * @param defaultRecords The default DNS records of the zone, absent on a zone with a master when records have not yet been synced
  * @param records The DNS records of the zone
  */
 

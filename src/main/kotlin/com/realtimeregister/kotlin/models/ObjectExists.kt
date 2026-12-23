@@ -28,6 +28,7 @@ import com.squareup.moshi.JsonClass
  * @param message The textual error message
  * @param objectType The type of object that already exist
  * @param identifier The identifier of the object that already exist
+ * @param processId The id of the conflicting process, when the existing object is a process of the same customer
  */
 
 public data class ObjectExists (
@@ -46,7 +47,10 @@ public data class ObjectExists (
 
     @Json(name = "identifier")
     public val identifier: kotlin.String
+,
 
+    @Json(name = "processId")
+    public val processId: kotlin.Long? = null
 
 ) : SrsError(
     type = type,

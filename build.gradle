@@ -1,5 +1,5 @@
 group 'com.realtimeregister'
-version '0.1.0'
+version '0.1.1'
 
 buildscript {
     ext.kotlin_version = '2.4.0'
@@ -67,7 +67,7 @@ publishing {
         maven(MavenPublication) {
             groupId = 'com.realtimeregister'
             artifactId = 'realtimeregister-kotlin'
-            version = '0.1.0'
+            version = '0.1.1'
             from components.java
             pom {
                 name = 'com.realtimeregister:realtimeregister-kotlin'

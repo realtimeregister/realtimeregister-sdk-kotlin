@@ -26,7 +26,6 @@ import com.squareup.moshi.JsonClass
  * A contact as known at the registry
  *
  * @param id Registry contact id
- * @param authcode Registry contact auth code
  * @param organization The name of the organization
  * @param name The name of the person
  * @param addressLine The address lines
@@ -41,6 +40,7 @@ import com.squareup.moshi.JsonClass
  * @param postalInfoType The postal info type of this contact
  * @param internationalizedPostalInfo The internationalized postal info, when the contact itself is localized
  * @param status The status of the contact
+ * @param authcode Registry contact auth code, when the registry has one
  * @param registrar Registrar of contact
  */
 
@@ -48,10 +48,6 @@ public data class ContactInfo (
 
     @Json(name = "id")
     public val id: kotlin.String
-,
-
-    @Json(name = "authcode")
-    public val authcode: kotlin.String
 ,
 
     @Json(name = "organization")
@@ -95,6 +91,9 @@ public data class ContactInfo (
 
     @Json(name = "status")
     public val status: kotlin.collections.List<ContactStatus>? = null,
+
+    @Json(name = "authcode")
+    public val authcode: kotlin.String? = null,
 
     @Json(name = "registrar")
     public val registrar: kotlin.String? = null

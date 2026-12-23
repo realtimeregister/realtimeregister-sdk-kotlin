@@ -16,6 +16,7 @@
 
 package com.realtimeregister.kotlin.models
 
+import com.realtimeregister.kotlin.models.ValidateContactVerificationCommand
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -24,12 +25,16 @@ import com.squareup.moshi.JsonClass
  * Command to validate a contact.
  *
  * @param categories List of categories to validate, may be omitted when verifications are given
+ * @param verifications List of verifications to request, may be omitted when categories are given
  */
 
 public data class ValidateContactCommand (
 
     @Json(name = "categories")
-    public val categories: kotlin.collections.Set<kotlin.String>? = null
+    public val categories: kotlin.collections.Set<kotlin.String>? = null,
+
+    @Json(name = "verifications")
+    public val verifications: kotlin.collections.List<ValidateContactVerificationCommand>? = null
 
 ) {
 

@@ -28,6 +28,7 @@ import com.squareup.moshi.JsonClass
  * @param loginName The login name to the registry
  * @param sendWdrpNotifications Whether or not WDRP or equivalent notifications are enabled
  * @param sendErrpNotifications Whether or not ERRP or equivalent notifications are enabled
+ * @param showRdapReseller Whether or not the reseller is shown in RDAP responses
  * @param registrantChangeApprovalRequired Whether or not the IRTP-C change of registrant process is active
  * @param registrantChangeTransferLock Whether or not the IRTP-C 60 day transfer lock after change of registrant is applied
  * @param allowDesignatedAgent The allowed usage of designated agent
@@ -57,6 +58,10 @@ public data class RegistryAccount (
 
     @Json(name = "sendErrpNotifications")
     public val sendErrpNotifications: kotlin.Boolean
+,
+
+    @Json(name = "showRdapReseller")
+    public val showRdapReseller: kotlin.Boolean
 ,
 
     @Json(name = "registrantChangeApprovalRequired")
